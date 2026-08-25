@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahsan Ahmed — Naval Architecture &amp; Marine Engineering</title>
+<meta name="description" content="Ahsan Ahmed — composite marine propeller design, structural &amp; fatigue analysis, FEA, CFD. BUET Naval Architecture &amp; Marine Engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-alt:#F4F4F4;
+    --ink:#111111;
+    --ink-soft:#4A4A4A;
+    --ink-faint:#8A8A8A;
+    --accent:#111111;
+    --accent-soft:#666666;
+    --line:rgba(0,0,0,0.14);
+    --line-soft:rgba(0,0,0,0.08);
+    --black:#1B1D12;
+    --white:#FFFFFF;
+    --line-on-black:rgba(255,255,255,0.16);
+    --line-on-black-soft:rgba(255,255,255,0.09);
+    --highlight:#C1863B;
+  }
+  .hl{ color:var(--highlight); font-weight:600; }
+  section.on-dark .hl{ color:#E3AD6C; }
+  section.on-dark .skill-cat .mono{ color:#E3AD6C; }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  ::selection{ background:var(--accent); color:var(--paper); }
+  a{ color:inherit; }
+  h1,h2,h3,h4{ margin:0; font-weight:600; letter-spacing:-0.01em; }
+  .sans{ font-family:'Inter', sans-serif; }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+
+  .wrap{ max-width:840px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 22px; } }
+
+  /* ===== NAV ===== */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--black);
+    border-bottom:1px solid var(--line-on-black);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px; max-width:840px; margin:0 auto;
+    gap:20px;
+  }
+  .nav-brand{
+    font-family:'Source Serif 4', serif;
+    font-weight:600; font-size:16px;
+    text-decoration:none; color:var(--white);
+    letter-spacing:0.01em;
+    white-space:nowrap;
+  }
+  nav.nav-links{
+    display:flex; gap:26px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  nav.nav-links::-webkit-scrollbar{ display:none; }
+  nav.nav-links a{
+    text-decoration:none;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.02em;
+    color:rgba(255,255,255,0.65);
+    transition:color 0.2s ease;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  nav.nav-links a:hover, nav.nav-links a.active{ color:var(--white); }
+  @media (max-width:640px){
+    .nav-inner{ padding:16px 20px; gap:14px; }
+    nav.nav-links{ gap:18px; }
+  }
+
+  /* ===== HERO ===== */
+  .hero{ padding:96px 0 84px; background:var(--paper); color:var(--ink); }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:52px;
+    align-items:center;
+  }
+  @media (max-width:700px){ .hero-grid{ grid-template-columns:1fr; } }
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(38px, 6vw, 56px);
+    line-height:1.06;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .hero-role{
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-top:16px;
+    letter-spacing:0.01em;
+  }
+  .hero-desc{
+    margin-top:24px;
+    max-width:56ch;
+    color:var(--ink-soft);
+    font-size:17px;
+  }
+  .hero-cta{ display:flex; gap:24px; margin-top:32px; flex-wrap:wrap; align-items:center; }
+  .btn{
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    text-decoration:none;
+    padding:11px 0;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border-bottom:1px solid var(--ink);
+    color:var(--ink);
+    transition:opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-primary{ border-color:var(--ink); color:var(--ink); font-weight:500; }
+  .btn:hover{ opacity:0.6; }
+
+  .portrait-frame{
+    width:100%;
+    max-width:220px;
+    aspect-ratio:3/4;
+    overflow:hidden;
+    border-radius:2px;
+    border:1px solid var(--line);
+  }
+  .portrait-img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(100%) contrast(1.05);
+  }
+
+  /* ===== SECTIONS ===== */
+  section{ padding:68px 0; border-top:1px solid var(--line-soft); background:var(--paper); color:var(--ink); transition:background 0.3s ease; }
+  section:first-of-type{ border-top:none; }
+
+  section.on-dark{
+    --paper:#1B1D12;
+    --ink:#F3F1E6;
+    --ink-soft:#C9C7B3;
+    --ink-faint:#9A9880;
+    --accent:#E8E4C9;
+    --accent-soft:#B8B592;
+    --line:rgba(243,241,230,0.2);
+    --line-soft:rgba(243,241,230,0.11);
+    background:var(--paper);
+    color:var(--ink);
+    border-top-color:var(--line-soft);
+  }
+  section.on-dark .interest-list li{ border-color:var(--line); }
+  section.on-dark .portrait-frame{ border-color:var(--line); }
+
+  .section-label{
+    font-family:'Inter', sans-serif;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:8px;
+  }
+  .section-title{
+    font-size:clamp(24px, 3vw, 30px);
+    font-weight:500;
+    color:var(--ink);
+  }
+  .section-head{ margin-bottom:40px; max-width:60ch; }
+
+  /* ===== ABOUT ===== */
+  .about-copy p{ color:var(--ink-soft); font-size:16.5px; }
+  .about-copy p + p{ margin-top:16px; }
+  .about-copy a{ color:var(--accent); text-decoration-color:var(--accent-soft); }
+
+  .interest-list{
+    list-style:none; margin:28px 0 0; padding:0;
+    display:flex; flex-wrap:wrap; gap:9px 10px;
+  }
+  .interest-list li{
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    color:var(--accent);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:20px;
+  }
+
+  /* ===== NUMBERED ENTRIES (research / education / activities) ===== */
+  .entry{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:20px;
+    padding:28px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .entry:first-of-type{ border-top:1px solid var(--line); }
+  .entry-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    padding-top:3px;
+  }
+  .entry-top{
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .entry-title{ font-size:19px; font-weight:600; color:var(--ink); max-width:60ch; }
+  .entry-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-faint);
+    white-space:nowrap; padding-top:4px;
+  }
+  .entry-sub{
+    font-family:'Inter', sans-serif;
+    font-size:12.5px; color:var(--accent);
+    margin-top:6px;
+  }
+  .entry ul{
+    margin:14px 0 0; padding-left:18px;
+    color:var(--ink-soft); font-size:15px;
+  }
+  .entry li{ margin-bottom:7px; }
+  .entry li::marker{ color:var(--accent-soft); }
+
+  /* ===== PROJECTS GRID ===== */
+  .proj-grid{ display:flex; flex-direction:column; }
+  .proj-card{ padding:26px 0; border-top:1px solid var(--line-soft); }
+  .proj-card:first-child{ border-top:1px solid var(--line); }
+  .proj-top{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .proj-card h3{ font-size:17.5px; color:var(--ink); font-weight:600; max-width:56ch; }
+  .proj-course{
+    font-family:'Inter', sans-serif;
+    font-size:12px; color:var(--ink-faint);
+    white-space:nowrap;
+  }
+  .proj-card ul{ margin:12px 0 0; padding-left:18px; color:var(--ink-soft); font-size:14.5px; }
+  .proj-card li{ margin-bottom:5px; }
+
+  /* ===== EDUCATION ===== */
+  .edu-row{
+    display:grid; grid-template-columns:110px 1fr auto;
+    gap:20px; padding:20px 0;
+    border-top:1px solid var(--line-soft);
+    align-items:baseline;
+  }
+  .edu-row:first-of-type{ border-top:1px solid var(--line); }
+  @media (max-width:600px){ .edu-row{ grid-template-columns:1fr; gap:4px; } }
+  .edu-year{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint); }
+  .edu-name{ color:var(--ink); font-size:16px; font-weight:600; }
+  .edu-school{ color:var(--ink-soft); font-size:13.5px; margin-top:3px; font-family:'Inter',sans-serif; }
+  .edu-score{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+
+  /* ===== HONORS ===== */
+  .honor-row{
+    display:flex; gap:18px; padding:14px 0;
+    border-top:1px solid var(--line-soft);
+    font-size:14.5px; color:var(--ink-soft);
+    align-items:baseline;
+  }
+  .honor-row:first-of-type{ border-top:1px solid var(--line); }
+  .honor-year{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--accent);
+    min-width:42px;
+  }
+
+  /* ===== SKILLS ===== */
+  .skill-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+  @media (max-width:700px){ .skill-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:440px){ .skill-grid{ grid-template-columns:1fr; } }
+  .skill-cat .mono{ font-size:10.5px; color:var(--highlight); margin-bottom:12px; display:block; }
+  .skill-cat ul{ list-style:none; margin:0; padding:0; }
+  .skill-cat li{
+    color:var(--ink-soft); font-size:14px; padding:5px 0;
+    font-family:'Inter', sans-serif;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-list{ list-style:none; margin:28px 0 0; padding:0; }
+  .contact-list li{
+    display:flex; align-items:baseline; gap:16px;
+    padding:15px 0; border-top:1px solid var(--line-soft);
+  }
+  .contact-list li:first-child{ border-top:1px solid var(--line); }
+  .contact-list .k{
+    font-family:'Inter', sans-serif; font-size:11.5px;
+    letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--ink-faint); min-width:86px;
+  }
+  .contact-list .v{ color:var(--ink); font-size:16px; }
+  .contact-list a.v{ text-decoration-color:var(--accent-soft); color:var(--accent); }
+
+  .refs{ margin-top:44px; padding-top:28px; border-top:1px solid var(--line); }
+  .refs .mono{ font-size:11px; color:var(--ink-faint); margin-bottom:18px; display:block; }
+  .ref-row{ display:flex; justify-content:space-between; gap:20px; padding:12px 0; flex-wrap:wrap; }
+  .ref-name{ font-weight:600; font-size:14.5px; color:var(--ink); }
+  .ref-role{ font-family:'Inter', sans-serif; font-size:12px; color:var(--ink-faint); margin-top:2px; }
+  .ref-email{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); }
+
+  footer{
+    padding:36px 0; text-align:center;
+    font-family:'Inter', sans-serif; font-size:12px;
+    color:rgba(255,255,255,0.55);
+    background:var(--black);
+  }
+
+  .reveal{ opacity:0; transform:translateY(12px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">Ahsan Ahmed</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero on-dark">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow sans">Naval Architecture &amp; Marine Engineering</div>
+        <h1>Ahsan Ahmed</h1>
+        <div class="hero-role"><span class="hl">Composite Structures</span> · <span class="hl">Structural Fatigue</span> · <span class="hl">Computational Mechanics</span></div>
+        <p class="hero-desc">
+          A naval architecture graduate of BUET pursuing doctoral study in composite structures and structural reliability. My undergraduate thesis examined a <span class="hl">composite marine propeller</span> under thrust and cavitation-induced loading, weighing its structural and fatigue performance against a conventional copper-alloy design — an inquiry situated at the confluence of materials engineering and computational mechanics, and the foundation from which I hope to pursue doctoral research.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="portrait-frame">
+        <img src="ahsan.jpg" alt="Portrait of Ahsan Ahmed" class="portrait-img">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="wrap">
+      <div class="section-label">About</div>
+      <div class="about-copy">
+        <p>
+          I received my B.Sc. in Naval Architecture &amp; Marine Engineering from the <a href="https://www.buet.ac.bd/" target="_blank" rel="noopener">Bangladesh University of Engineering and Technology</a>. My undergraduate thesis asked whether a <span class="hl">composite marine propeller</span> could match the structural reliability of a conventional copper-alloy blade under the loads a real propeller endures: I designed a four-bladed propeller for high-speed vessels, developed composite laminate layups across a range of ply orientations, and subjected the design to <span class="hl">finite element analysis</span> under thrust loading and <span class="hl">fatigue analysis</span> under cyclic cavitation-induced pressure — comparing <span class="hl">Epoxy Carbon UD</span> and <span class="hl">Glass Fiber UD</span> laminates against a <span class="hl">C95200</span> copper-alloy baseline on stress, fatigue life, and weight.
+        </p>
+        <p>
+          That inquiry sits at a confluence I find genuinely compelling: <span class="hl">composite materials</span>, <span class="hl">structural and fatigue analysis</span>, and the computational tools — <span class="hl">FEA</span> and <span class="hl">CFD</span> — that let an engineer anticipate failure before it occurs, rather than discover it after. Three further coursework projects deepened my fluency with that tooling, from the full design of a 1500-tonne inland cargo vessel to writing a mesh generator in C++ for downstream finite element use.
+        </p>
+        <p>
+          Beyond the laboratory, I represented my hall's students to the university administration, helped organize department-wide events, and captained my hall's athletics and basketball teams — commitments that taught me as much about sustained effort and collaboration as any coursework did. I am now seeking a doctoral position in composite structures, structural fatigue, or computational mechanics, where I can pursue these questions with the depth and rigor a research career demands.
+        </p>
+      </div>
+      <ul class="interest-list">
+        <li>Composite Materials</li>
+        <li>Structural &amp; Fatigue Analysis</li>
+        <li>Additive Manufacturing</li>
+        <li>Finite Element Analysis</li>
+        <li>Computational Fluid Dynamics</li>
+        <li>Human–AI Interaction</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="research" class="reveal on-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Research Experience</div>
+        <h2 class="section-title">The work that set this direction.</h2>
+      </div>
+
+      <div class="entry">
+        <div class="entry-num mono">01</div>
+        <div>
+          <div class="entry-top">
+            <h3 class="entry-title">Structural &amp; Fatigue Performance Analysis of a Composite Marine Propeller for High-Speed Vessels under Thrust and Cavitation-Induced Loads</h3>
+            <span class="entry-date">MAR 2025 – JUN 2026</span>
+          </div>
+          <div class="entry-sub">Undergraduate Thesis · Dept. of NAME, BUET</div>
+          <ul>
+            <li>Designed a four-bladed marine propeller for high-speed vessel applications from hydrodynamic and geometric design requirements.</li>
+            <li>Designed <span class="hl">composite laminate layups</span> across multiple ply orientation angles to improve structural performance.</li>
+            <li>Ran <span class="hl">finite element analysis</span> under thrust loading to determine deformation, stress, and strain distributions.</li>
+            <li>Evaluated <span class="hl">fatigue life</span> and damage accumulation under cyclic cavitation-induced pressure loading.</li>
+            <li>Compared structural response, fatigue performance, and weight of <span class="hl">Epoxy Carbon UD</span>, <span class="hl">Glass Fiber UD</span>, and conventional <span class="hl">Copper Alloy (C95200)</span> propellers.</li>
+            <li>Drew engineering recommendations on material selection and laminate design for future marine propulsion systems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-num mono">02</div>
+        <div>
+          <div class="entry-top">
+            <h3 class="entry-title">Khulna Shipyard Limited</h3>
+            <span class="entry-date">JUL 2024</span>
+          </div>
+          <div class="entry-sub">Industrial Attachment · Khulna, Bangladesh</div>
+          <ul>
+            <li>Visited major production units across commercial and naval shipbuilding operations.</li>
+            <li>Observed the full ship construction process, from material procurement and fabrication to launching and commissioning.</li>
+            <li>Examined welding, plate forming, outfitting, assembly, and quality control procedures used in shipyard production.</li>
+            <li>Gained exposure to production planning, workflow management, and shipyard safety practice.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Coursework Projects</div>
+        <h2 class="section-title">Formative work in design and computation.</h2>
+      </div>
+
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-top">
+            <h3>Design of a 1500 Tonnes Inland Cargo Vessel</h3>
+            <span class="proj-course mono">NAME 338</span>
+          </div>
+          <ul>
+            <li>Determined principal particulars; developed the General Arrangement Plan and Lines Plan.</li>
+            <li>Ran hydrostatic, scantling, weight estimation, trim, and intact stability calculations.</li>
+            <li>Designed and modeled the propeller and rudder arrangement.</li>
+            <li>Carried out resistance, powering, and economic feasibility analysis.</li>
+          </ul>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-top">
+            <h3>Mesh Generator for FEA, in C++</h3>
+            <span class="proj-course mono">NAME 436</span>
+          </div>
+          <ul>
+            <li>Generated a structured FEA mesh over a user-defined convex quadrilateral, validating input corners.</li>
+            <li>Connected nodes into quadrilateral or triangular elements by choice, auto-adjusting divisions for a minimum of 100 elements.</li>
+            <li>Output nodes.txt and elements.txt for downstream FEA use.</li>
+          </ul>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-top">
+            <h3>3D Model of a B-Series Propeller</h3>
+            <span class="proj-course mono">NAME 324</span>
+          </div>
+          <ul>
+            <li>Selected and optimized design parameters for a Wageningen B-Series propeller.</li>
+            <li>Built a detailed three-dimensional propeller model in AutoCAD.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal on-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Education</div>
+        <h2 class="section-title">Academic formation.</h2>
+      </div>
+
+      <div class="edu-row">
+        <div class="edu-year mono">2022–2026</div>
+        <div>
+          <div class="edu-name">B.Sc. in Naval Architecture &amp; Marine Engineering</div>
+          <div class="edu-school">Bangladesh University of Engineering and Technology (BUET), Dhaka</div>
+        </div>
+        <div class="edu-score">CGPA 3.05 / 4.00</div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-year mono">2020</div>
+        <div>
+          <div class="edu-name">Higher Secondary Certificate</div>
+          <div class="edu-school">Government Ananda Mohon College, Mymensingh</div>
+        </div>
+        <div class="edu-score">GPA 5.00 / 5.00</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="honors" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Honors &amp; Activities</div>
+        <h2 class="section-title">Recognition, and life beyond the laboratory.</h2>
+      </div>
+
+      <div style="margin-bottom:48px;">
+        <div class="honor-row"><span class="honor-year mono">2022</span><span>Technical Scholarship, Bangladesh University of Engineering and Technology</span></div>
+        <div class="honor-row"><span class="honor-year mono">2021</span><span>Higher Secondary Certificate Scholarship, Ministry of Education</span></div>
+        <div class="honor-row"><span class="honor-year mono">2018</span><span>Secondary School Certificate Scholarship, Ministry of Education</span></div>
+      </div>
+
+      <div class="section-label sans" style="margin-bottom:8px;">Co-curricular</div>
+      <div class="entry" style="grid-template-columns:1fr;">
+        <div>
+          <div class="entry-top">
+            <h3 class="entry-title" style="font-size:16px;">Student Representative — Titumir Hall, BUET</h3>
+            <span class="entry-date">APR 2025 – JUN 2026</span>
+          </div>
+          <ul>
+            <li>Worked with hall administration to address student concerns and welfare.</li>
+            <li>Planned and organized hall-level events, including NAME Fest and NAME Picnic 2026.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry" style="grid-template-columns:1fr;">
+        <div>
+          <div class="entry-top">
+            <h3 class="entry-title" style="font-size:16px;">Sports Team Captain — Titumir Hall, BUET</h3>
+            <span class="entry-date">APR 2025 – JUN 2026</span>
+          </div>
+          <ul>
+            <li>Captained the hall team in inter-hall Athletics and Basketball competitions.</li>
+            <li>Won gold in Javelin Throw at Inter-hall Athletics 2023.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal on-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Skills</div>
+        <h2 class="section-title">Technical fluency.</h2>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-cat">
+          <span class="mono">Engineering Analysis</span>
+          <ul><li>Finite Element Analysis</li><li>Fatigue Analysis</li><li>Structural Analysis</li><li>Computational Fluid Dynamics</li></ul>
+        </div>
+        <div class="skill-cat">
+          <span class="mono">Composite Engineering</span>
+          <ul><li>Composite Laminate Design</li><li>Material Selection</li><li>Structural Integrity Assessment</li></ul>
+        </div>
+        <div class="skill-cat">
+          <span class="mono">Programming</span>
+          <ul><li>C++</li><li>MATLAB</li><li>Python</li><li>Fortran 90</li></ul>
+        </div>
+        <div class="skill-cat">
+          <span class="mono">Simulation &amp; CAD</span>
+          <ul><li>ANSYS Workbench</li><li>Maxsurf</li><li>Rhino / SolidWorks</li><li>AutoCAD / Abaqus</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="wrap">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">An invitation to correspond.</h2>
+      <p style="color:var(--ink-soft); max-width:52ch; margin-top:14px; font-size:16px;">
+        I am seeking a PhD position in composite structures, structural fatigue, or computational mechanics, and would welcome the chance to speak with prospective advisors and research groups working in these areas.
+      </p>
+      <ul class="contact-list">
+        <li><span class="k">Email</span><a class="v" href="mailto:ahsanahmed1022@gmail.com">ahsanahmed1022@gmail.com</a></li>
+        <li><span class="k">Phone</span><span class="v">+880 1993-196909</span></li>
+        <li><span class="k">Location</span><span class="v">Dhaka, Bangladesh</span></li>
+        <li><span class="k">Resume</span><a class="v" href="resume.pdf" target="_blank" rel="noopener">Download PDF</a></li>
+      </ul>
+
+      <div class="refs">
+        <span class="mono">References</span>
+        <div class="ref-row">
+          <div>
+            <div class="ref-name">Dr. Mir Tareque Ali</div>
+            <div class="ref-role">Professor, Dept. of NAME, BUET</div>
+          </div>
+          <div class="ref-email">mtarequeali@name.buet.ac.bd</div>
+        </div>
+        <div class="ref-row">
+          <div>
+            <div class="ref-name">Dr. Md. Shumon Mia</div>
+            <div class="ref-role">Assistant Professor, Dept. of NAME, BUET</div>
+          </div>
+          <div class="ref-email">shumon@name.buet.ac.bd</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Ahsan Ahmed · Dhaka, Bangladesh</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => io.observe(el));
+
+  // highlight the nav link for the section currently in view
+  const navLinks = Array.from(document.querySelectorAll('nav.nav-links a'));
+  const sections = navLinks
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = navLinks.find(a => a.getAttribute('href') === '#' + entry.target.id);
+      if (!link) return;
+      if (entry.isIntersecting){
+        navLinks.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(sec => navObserver.observe(sec));
+</script>
+
+</body>
+</html>
